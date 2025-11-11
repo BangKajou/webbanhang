@@ -1,0 +1,6 @@
+@webbanhang_HostAddress = http://localhost:5225
+
+GET {{webbanhang_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

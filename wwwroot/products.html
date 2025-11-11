@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm - Cosmetic Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-palette"></i>
+                    <span>Cosmetic Store</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Trang chủ</a>
+                    <a href="products.html" class="nav-link active">Sản phẩm</a>
+                    <a href="categories.html" class="nav-link">Danh mục</a>
+                    <a href="about.html" class="nav-link">Giới thiệu</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Page -->
+    <main class="products-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Sản phẩm mỹ phẩm</h1>
+                <p id="productCount">Đang tải...</p>
+            </div>
+
+            <div class="products-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <h3>Bộ lọc</h3>
+
+                    <div class="filter-group">
+                        <h4>Danh mục</h4>
+                        <div id="categoryFilters" class="filter-options">
+                            <!-- Categories will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Thương hiệu</h4>
+                        <div id="brandFilters" class="filter-options">
+                            <!-- Brands will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Loại da</h4>
+                        <div class="filter-options">
+                            <label><input type="checkbox" value="da_dau"> Da dầu</label>
+                            <label><input type="checkbox" value="da_kho"> Da khô</label>
+                            <label><input type="checkbox" value="da_nhay_cam"> Da nhạy cảm</label>
+                            <label><input type="checkbox" value="da_hon_hop"> Da hỗn hợp</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Giá</h4>
+                        <div class="price-range">
+                            <input type="range" id="priceRange" min="0" max="5000000" step="100000" value="5000000">
+                            <div class="price-display">
+                                <span>0đ</span>
+                                <span id="maxPrice">5,000,000đ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="applyFilters()">Áp dụng bộ lọc</button>
+                    <button class="btn btn-secondary" onclick="clearFilters()">Xóa bộ lọc</button>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="products-content">
+                    <div class="products-toolbar">
+                        <div class="sort-options">
+                            <label>Sắp xếp:</label>
+                            <select id="sortSelect" onchange="sortProducts()">
+                                <option value="default">Mặc định</option>
+                                <option value="price-asc">Giá tăng dần</option>
+                                <option value="price-desc">Giá giảm dần</option>
+                                <option value="name-asc">Tên A-Z</option>
+                                <option value="name-desc">Tên Z-A</option>
+                                <option value="rating-desc">Đánh giá cao nhất</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <div class="loading">Đang tải sản phẩm...</div>
+                    </div>
+
+                    <div id="pagination" class="pagination">
+                        <!-- Pagination will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cosmetic Store</h3>
+                    <p>Cửa hàng mỹ phẩm uy tín, chất lượng cao</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liên hệ</h4>
+                    <p><i class="fas fa-phone"></i> 077777777</p>
+                    <p><i class="fas fa-envelope"></i> nhom1@cosmeticstore.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Theo dõi chúng tôi</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cosmetic Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
+
